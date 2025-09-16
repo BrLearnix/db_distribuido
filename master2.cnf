@@ -1,0 +1,4 @@
+[mysqld]
+server-id=3
+log-bin=binlog
+binlog_format=ROW

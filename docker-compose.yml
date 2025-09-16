@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  mysql-master:
+    image: mysql:8.0
+    container_name: mysql-master
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: testdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./master-data:/var/lib/mysql
+      - ./master.cnf:/etc/mysql/conf.d/master.cnf
+
+  mysql-replica:
+    image: mysql:8.0
+    container_name: mysql-replica
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: testdb
+    command: --server-id=2 --relay-log=relay-bin --read-only=1
+    ports:
+      - "3308:3306"
+    depends_on:
+      - mysql-master
+    volumes:
+      - ./replica-data:/var/lib/mysql
+
+  mysql-master2:
+    image: mysql:8.0
+    container_name: mysql-master2
+    ports:
+      - "3309:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: testdb
+    volumes:
+      - ./master2-data:/var/lib/mysql
+      - ./master2.cnf:/etc/mysql/conf.d/master2.cnf
+    command: --server-id=3 --log-bin=binlog --binlog-format=ROW
+
