@@ -1,0 +1,10 @@
+# Ignorar datos de MySQL
+master-data/
+master2-data/
+replica-data/
+
+# Ignorar archivos temporales o sockets
+*.sock
+*.index
+ib_buffer_pool
+auto.cnf
